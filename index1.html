@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biostatistician Portfolio | Professional & Research-Driven</title>
+    <style>
+        /* --- Base Styles --- */
+        :root {
+            --primary-color: #2c3e50;    /* Professional Dark Blue */
+            --secondary-color: #3498db;  /* Clean Medical Blue */
+            --accent-color: #27ae60;     /* Growth/Success Green */
+            --bg-light: #f8fafc;        /* Soft Background */
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: var(--white);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Hero / Homepage --- */
+        #about {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .hero-text .profession {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .skill-category h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .skill-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .skill-list {
+            padding-left: 20px;
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img-placeholder {
+            height: 180px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .project-outcome {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .project-outcome strong {
+            color: var(--accent-color);
+        }
+
+        /* --- Contact Section --- */
+        #contact {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        #contact .section-title {
+            color: var(--white);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .email-link {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            display: block;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background: #1a252f;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none; /* Can be enhanced with a hamburger menu */
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">BioStatPort.</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Homepage / About Me Section -->
+    <section id="about">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Yuqing Du</h1>
+                    <div class="profession">Biostatistician & Public Health Researcher</div>
+                    <p>
+                        I am a dedicated Biostatistician with over 5 years of experience in translating complex biological data into actionable insights. 
+                        My expertise lies in designing robust statistical frameworks for clinical trials, 
+                        conducting deep-dive epidemiological analyses, and optimizing public health strategies 
+                        through rigorous data modeling.
+                    </p>
+                    <p>
+                        Passionate about improving global health outcomes through the power of evidence-based research.
+                    </p>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+                <!-- Optional: Illustration or Image Placeholder -->
+                <div class="hero-visual">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#3498DB" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.5,90,-16.3,88.5,-0.9C87,14.5,81.4,29,73,41.4C64.6,53.8,53.3,64.1,40.1,71.4C26.9,78.7,11.8,83,-2.3,86.9C-16.4,90.8,-29.4,94.3,-41.8,90.1C-54.2,85.8,-66,73.8,-74.6,60.1C-83.2,46.4,-88.6,31.1,-90.4,15.6C-92.2,0.1,-90.3,-15.5,-83.8,-29.1C-77.3,-42.7,-66.2,-54.3,-53.2,-62C-40.2,-69.8,-25.2,-73.6,-9.7,-78.3C5.7,-83,21.5,-88.5,30.6,-83.6C39.7,-78.7,44.7,-76.4,44.7,-76.4Z" transform="translate(100 100)" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Core Expertise</h2>
+            <div class="skills-grid">
+                <!-- Statistical Modeling -->
+                <div class="skill-category">
+                    <h3>Statistical Modeling</h3>
+                    <ul class="skill-list">
+                        <li>Linear & Nonlinear Regression</li>
+                        <li>Survival Analysis (Cox Proportional Hazards)</li>
+                        <li>Generalized Linear Mixed Models (GLMM)</li>
+                        <li>Bayesian Inference</li>
+                    </ul>
+                </div>
+                <!-- Data Analysis -->
+                <div class="skill-category">
+                    <h3>Data Analysis</h3>
+                    <ul class="skill-list">
+                        <li>Phase I-III Clinical Trials</li>
+                        <li>Epidemiological Surveillance</li>
+                        <li>Observational Study Design</li>
+                        <li>High-throughput Genomic Data</li>
+                    </ul>
+                </div>
+                <!-- Software & Tools -->
+                <div class="skill-category">
+                    <h3>Software & Viz</h3>
+                    <ul class="skill-list">
+                        <li>R (Tidyverse, ggplot2, Shiny)</li>
+                        <li>SAS (Advanced Macro, SQL)</li>
+                        <li>Python (Pandas, Scikit-learn)</li>
+                        <li>SPSS, Stata & Excel VBA</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Selected Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-img-placeholder">Epidemiological Analysis</div>
+                    <div class="project-info">
+                        <span class="project-tag">Infectious Disease</span>
+                        <h3>COVID-19 Transmission Dynamics</h3>
+                        <p>Led a multi-variate analysis on regional transmission trends during the 2021-2022 period.</p>
+                        <div class="project-outcome">
+                            <strong>Outcome:</strong> Developed a predictive model that reduced forecast error by 15%, assisting local government in hospital resource allocation.
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-img-placeholder">Clinical Trials</div>
+                    <div class="project-info">
+                        <span class="project-tag">Oncology</span>
+                        <h3>Phase III Clinical Trial Analysis</h3>
+                        <p>Served as lead biostatistician for a randomized controlled trial evaluating a novel immunotherapy treatment.</p>
+                        <div class="project-outcome">
+                            <strong>Outcome:</strong> Conducted survival analysis (Kaplan-Meier) which demonstrated a significant increase in progression-free survival, leading to FDA approval.
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-img-placeholder">Public Health</div>
+                    <div class="project-info">
+                        <span class="project-tag">Risk Factors</span>
+                        <h3>Cardiovascular Risk Modeling</h3>
+                        <p>Analyzed longitudinal health survey data to identify socioeconomic determinants of heart disease.</p>
+                        <div class="project-outcome">
+                            <strong>Outcome:</strong> Identified three key modifiable risk factors in urban populations, published in the Journal of Public Health.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <p>Interested in collaborating on research or have a project that needs statistical rigor? I'd love to hear from you.</p>
+                <a href="mailto:fionadu0921@163.com" class="email-link">fionadu0921@163.com</a>
+                <div class="social-links">
+                    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                    <a href="https://github.com" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Yuqing Du | Biostatistician. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
